@@ -1,0 +1,140 @@
+---
+title: What Is Programming?
+description: Programming means writing exact instructions for a computer. Here is what that looks like in practice, and a short program you can run in your browser right now.
+category: Basics
+date: 2026-12-04
+---
+
+Programming is writing instructions for a computer. That's the whole definition, and it sounds almost too simple. The catch is the word *instructions*, because a computer follows them far more literally than any person would.
+
+## Why it isn't like instructing a person
+
+Ask a friend to make tea and they'll find the kettle, notice it's empty, fill it, and avoid burning themselves. They fill in everything you forgot to say. A computer fills in nothing. If a step is missing, it either stops or does the wrong thing.
+
+Take a request that sounds easy: "find the biggest number in this list." A person glances at the list and answers. A computer needs to know where to start, what to compare each number against, and what to do when the list is empty. There is no biggest number in an empty list, so should the answer be zero, nothing, or an error? A person would shrug and say there isn't one. A program needs that decision written down before it runs.
+
+That is most of programming: working out exactly what you mean, then saying it in a form a machine can follow.
+
+## A program is a list of steps
+
+Here is an ordinary recipe:
+
+1. Fill the kettle with water.
+2. Switch it on.
+3. Wait until it boils.
+4. Put a tea bag in a cup and pour the water over it.
+5. If you take sugar, add a spoonful.
+
+Even this has the pieces of a program: an order, a point where you wait, and a choice near the end. A real program is the same kind of list, except every step is small and precise enough for a processor to carry out. And a processor's steps are tiny. Add two numbers. Compare two numbers. Copy a value from one place to another. Everything your phone does, from playing a video to sending a message, is a huge number of those steps arranged in a useful order.
+
+## Four ideas you'll see in almost every program
+
+Languages look different on the surface, but the same few ideas show up in all of them. The examples below are JavaScript, since it runs in any browser.
+
+### Remember things
+
+Programs keep values in named boxes called variables.
+
+```js
+let score = 0;
+score = score + 10;
+console.log(score); // 10
+```
+
+The second line reads the old value, adds 10, and stores the result back in the same box.
+
+### Make decisions
+
+Programs choose what to do depending on the situation.
+
+```js
+const hour = new Date().getHours();
+
+if (hour < 12) {
+  console.log("Good morning");
+} else {
+  console.log("Hello");
+}
+```
+
+### Repeat
+
+Instead of writing the same line a thousand times, you write it once and say how many times to run it.
+
+```js
+for (let i = 1; i <= 3; i++) {
+  console.log("Step " + i);
+}
+```
+
+### Reuse
+
+A function is a named group of steps. You write it once and use it wherever you need it.
+
+```js
+function greet(name) {
+  return "Hello, " + name;
+}
+
+console.log(greet("Sara")); // Hello, Sara
+```
+
+Add a way to take input and show output, and these cover a lot of what you'll write in your first months.
+
+## What a programming language is
+
+A programming language is a set of words and rules for writing instructions that both you and the computer can read. People can't comfortably write in the numbers a processor actually runs, so languages sit in between. You write something readable, and another program, either a compiler or an interpreter, translates it for the machine.
+
+There are hundreds of languages because they're good at different things. JavaScript runs in every browser, which is why it powers most interactive websites. Python reads close to plain English and is popular for scripts and data work. C gives you fine control over memory and shows up where speed matters, like operating systems. None of them is the real one. Once the four ideas above make sense in one language, the next language is mostly new vocabulary.
+
+## What programming isn't
+
+A few assumptions that turn out to be wrong.
+
+You don't need to be a math person. Web development and most everyday programming use the arithmetic you learned at school. Areas like graphics or machine learning use more, and you can pick that up when you get there.
+
+You don't need to memorize anything. Working programmers look things up all day: the exact name of a function, how a library wants its arguments. Knowing what to search for matters more than remembering the answer.
+
+And it has little to do with typing fast. Most of the time goes to thinking, reading code, and working out why something doesn't do what you expected.
+
+## What it feels like day to day
+
+You write a few lines, run them, and something goes wrong. That's normal, and it says nothing about whether you're cut out for this. The loop is: write, run, read the error, fix, run again. A mistake in a program is called a bug, and finding and fixing them, known as debugging, takes a bigger share of the work than most beginners expect.
+
+<Callout type="tip" title="Read the error message">
+
+When something breaks, the message usually names the file, the line, and what went wrong. Read the first line slowly before you search for anything. It's right more often than you'd think.
+
+</Callout>
+
+The skill that improves fastest is patience: staying calm while a program refuses to cooperate, and changing one thing at a time until you find out why.
+
+## Try it now
+
+You don't need to install anything. Open any web page in Chrome, Edge, or Firefox, press <kbd>F12</kbd>, and open the Console tab. Paste this in and press <kbd>Enter</kbd>:
+
+```js title="try-it.js"
+function greet(name) {
+  const hour = new Date().getHours();
+
+  if (hour < 12) return "Good morning, " + name;
+  if (hour < 18) return "Good afternoon, " + name;
+  return "Good evening, " + name;
+}
+
+for (const name of ["Sara", "Omar", "Lina"]) {
+  console.log(greet(name));
+}
+```
+
+You'll see three greetings, and the wording depends on the time on your clock. The snippet uses all four ideas: a function to reuse, a variable to remember the hour, `if` statements to decide, and a loop to repeat.
+
+Your browser may ask you to type `allow pasting` first. That's a safety feature, because pasting code you don't understand into the console of a site you're logged into can be risky. This one is short enough to read line by line, so it's fine.
+
+Now change something. Swap a name, change the 12 to a 5, add a fourth name to the list. Break it on purpose and read the error. Changing code and seeing what happens is the fastest way to learn what each line does.
+
+## Where to go from here
+
+Pick one language and stay with it for a while. JavaScript is a reasonable first choice if you want to build websites, since you can start in the browser exactly like you just did. Then build something small that's useful to you: a to-do list, a unit converter, a page that shows the weather.
+
+The idea doesn't have to be original. It does have to get finished, because finishing is where you run into the problems that actually teach you things.
