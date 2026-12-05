@@ -1,0 +1,147 @@
+---
+title: How Does a Computer Understand Code?
+description: A computer can't read JavaScript or Python. It only runs numbers. Here is how the code you write gets turned into something a processor can follow, with a few lines you can run in your browser.
+category: Basics
+date: 2026-12-05
+---
+
+A computer doesn't understand code. Not JavaScript, not Python, not any language you can read. What a processor can actually do is follow a very small set of instructions written as numbers. Everything else is translation: your readable code gets converted, step by step, into those numbers before anything runs.
+
+This article follows that journey, from the text you type to the signals inside the machine.
+
+## It all comes down to on and off
+
+A computer is built from billions of tiny switches called transistors. Each one is either on or off. Those two states are written as `1` and `0`, and a single one of them is called a **bit**.
+
+One bit can't say much. But bits combine. Eight of them make a **byte**, and a byte can be arranged in 256 different patterns. With enough bits you can represent anything you can describe with a pattern.
+
+Numbers are the simplest case. Binary counting works like normal counting, except you run out of digits after 1:
+
+| Decimal | Binary |
+| ------- | ------ |
+| 0       | 0      |
+| 1       | 1      |
+| 2       | 10     |
+| 3       | 11     |
+| 4       | 100    |
+| 10      | 1010   |
+
+Text works the same way, using an agreed table. In the standard table, the letter `A` is the number 65, which is `01000001` in binary. A `B` is 66, and so on. When you type a message, the computer is storing a row of numbers. Colors, images, and sound are stored as numbers too. The computer has no idea what the pattern means. Whatever reads it decides how to interpret it.
+
+![Everything is numbers](https://raw.githubusercontent.com/Mohamedsaloo/Guide/main/img/How%20Does%20a%20Computer%20Understand%20Code/1.jpg)
+
+## Instructions are numbers too
+
+The same trick applies to instructions. Every processor has a fixed list of operations it can perform, called its **instruction set**. Add two numbers. Compare two numbers. Copy a value from memory into a tiny storage slot inside the processor, called a **register**. Jump to a different instruction.
+
+Each of those operations has a number assigned to it. A program, once it's ready to run, is a long sequence of those numbers sitting in memory. That form is called **machine code**.
+
+The processor runs it with a loop that never stops:
+
+1. **Fetch** the next instruction from memory.
+2. **Decode** it, which means working out which operation the number stands for.
+3. **Execute** it.
+4. Move on to the next instruction and repeat.
+
+![The processor loop](https://raw.githubusercontent.com/Mohamedsaloo/Guide/main/img/How%20Does%20a%20Computer%20Understand%20Code/2.jpg)
+
+Modern processors do this billions of times per second. There's no understanding involved. It's the same mechanical cycle, very fast.
+
+## Why we don't write machine code
+
+You could, in principle, write programs directly as numbers. Almost nobody does, because it's slow, hard to read, and different for every kind of processor. A tiny change means recounting everything.
+
+So languages were invented that sit closer to how people think. The lowest step up is **assembly**, where each instruction gets a readable name. The line `score = score + 10` might become something like this:
+
+```text
+load  score into register A
+add   10 to register A
+store register A into score
+```
+
+This is simplified. Real instruction names differ between processors. But it shows the idea: one line of readable code turns into several tiny steps.
+
+Languages like JavaScript, Python, and C go further. They let you write something close to the way you'd describe the problem, and leave the tiny steps to a translator.
+
+## The translators
+
+Something has to turn your readable code into machine code. There are two main approaches.
+
+A **compiler** translates the whole program ahead of time and produces a separate file that the processor can run directly. C and Rust work this way. The translation happens once, and then the result runs fast.
+
+An **interpreter** reads your code and carries it out as it goes, a piece at a time. Early versions of Python and JavaScript worked like this.
+
+In practice the line has blurred. Python first compiles your code into a compact in-between form called **bytecode**, and a program called a virtual machine runs that. A browser's JavaScript engine starts running your code quickly, watches which parts run often, and compiles those parts into fast machine code while the page is open. So most languages today do a bit of both. What matters for now is the shared idea: some program takes your text and converts it into something the machine can follow.
+
+## What the translator does with your text
+
+Before your code can be converted, the translator has to figure out what it says. Take one line:
+
+```js
+score = score + 10;
+```
+
+It happens in stages.
+
+**1. Split into tokens.** The translator breaks the text into meaningful pieces, the way you'd split a sentence into words and punctuation:
+
+```text
+score   =   score   +   10   ;
+```
+
+**2. Check the grammar and build a structure.** Programming languages have strict grammar, called **syntax**. The translator checks that the tokens follow the rules and arranges them into a tree that shows how they relate: an assignment, whose value is an addition, whose two sides are `score` and `10`. This stage is called **parsing**.
+
+**3. Generate instructions.** From that tree, the translator produces the lower-level steps, down to machine code or bytecode, like the three lines shown earlier.
+
+If something goes wrong in stage 1 or 2, the translator can't continue. That's what a **syntax error** is: the text broke the grammar, so there was nothing sensible to convert.
+
+![From code to machine](https://raw.githubusercontent.com/Mohamedsaloo/Guide/main/img/How%20Does%20a%20Computer%20Understand%20Code/3.jpg)
+
+<Callout type="tip" title="Two kinds of mistakes">
+
+A syntax error means the translator couldn't understand your code, so the program never starts. A logic error means the code was valid and ran, but it did the wrong thing. The first is usually easy to spot because the error message points at it. The second is harder, because the computer did exactly what you said, and what you said wasn't what you meant.
+
+</Callout>
+
+This connects back to why programming needs exact instructions. The machine has no way to guess your intent. It only has the numbers it was given.
+
+## Try it now
+
+Open any page in Chrome, Edge, or Firefox, press <kbd>F12</kbd>, and open the Console tab. If the browser asks you to type `allow pasting` first, do that. Then paste this and press <kbd>Enter</kbd>:
+
+```js title="binary.js"
+console.log((10).toString(2));
+console.log((255).toString(2));
+console.log("A".charCodeAt(0));
+console.log("A".charCodeAt(0).toString(2).padStart(8, "0"));
+```
+
+You'll see `1010`, `11111111`, `65`, and `01000001`. The first two are the numbers 10 and 255 written in binary. The last two are the letter `A` as a number, then as a full byte.
+
+Now turn a whole word into bytes:
+
+```js title="text-to-bytes.js"
+const word = "Hi";
+
+for (const letter of word) {
+  const code = letter.charCodeAt(0);
+  const byte = code.toString(2).padStart(8, "0");
+  console.log(letter, code, byte);
+}
+```
+
+That prints `H 72 01001000` and `i 105 01101001`. Those two bytes are what the computer really stores when you write "Hi".
+
+Last, break something on purpose. Paste this:
+
+```js
+let 5x = 1;
+```
+
+You'll get a `SyntaxError`. The browser's parser looked at the tokens, saw that a variable name can't start with a digit, and stopped before running anything. Fix it by renaming the variable to `x5` and run it again.
+
+## Where to go from here
+
+The next time you run a program, you can picture the path: your text is split into tokens, checked against the grammar, turned into a tree, and converted into instructions that a processor fetches, decodes, and executes. Each layer exists so you don't have to think about the one below it.
+
+That's also why you can learn programming without knowing how a processor is built. You only need to know that the layers are there, so errors and slow programs stop feeling like magic.
